@@ -115,6 +115,14 @@ class WidgetInputV3(InputV3, io_type=None):
             "widgetType": self.widgetType,
         })
 
+class OutputV3(IO_V3, io_type=None):
+    def __init__(self, id: str, display_name: str=None, tooltip: str=None,
+                 is_output_list=False):
+        self.id = id
+        self.display_name = display_name
+        self.tooltip = tooltip
+        self.is_output_list = is_output_list
+
 def CustomType(io_type: IO | str) -> type[IO_V3]:
     name = f"{io_type}_IO_V3"
     return type(name, (IO_V3,), {}, io_type=io_type)
@@ -163,6 +171,9 @@ class BooleanInput(WidgetInputV3, io_type=IO.BOOLEAN):
             "label_off": self.label_off,
         })
 
+class BooleanOutput(OutputV3, io_type=IO.BOOLEAN):
+    ...
+
 class IntegerInput(WidgetInputV3, io_type=IO.INT):
     '''
     Integer input.
@@ -187,6 +198,9 @@ class IntegerInput(WidgetInputV3, io_type=IO.INT):
             "control_after_generate": self.control_after_generate,
             "display": self.display_mode, # NOTE: in frontend, the parameter is called "display"
         })
+
+class IntegerOutput(OutputV3, io_type=IO.INT):
+    ...
 
 class FloatInput(WidgetInputV3, io_type=IO.FLOAT):
     '''
@@ -213,6 +227,9 @@ class FloatInput(WidgetInputV3, io_type=IO.FLOAT):
             "round": self.round,
             "display": self.display_mode, # NOTE: in frontend, the parameter is called "display"
         })
+    
+class FloatOutput(OutputV3, io_type=IO.FLOAT):
+    ...
 
 class StringInput(WidgetInputV3, io_type=IO.STRING):
     '''
@@ -232,6 +249,9 @@ class StringInput(WidgetInputV3, io_type=IO.STRING):
             "multiline": self.multiline,
             "placeholder": self.placeholder,
         })
+
+class StringOutput(OutputV3, io_type=IO.STRING):
+    ...
 
 class ComboInput(WidgetInputV3, io_type=IO.COMBO):
     '''Combo input (dropdown).'''
@@ -279,27 +299,193 @@ class MultiselectComboWidget(ComboInput, io_type=IO.COMBO):
         })
 
 class ImageInput(InputV3, io_type=IO.IMAGE):
-    '''
-    Image input.
-    '''
+    '''Image input.'''
     Type = torch.Tensor
-    def __init__(self, id: str, display_name: str=None, optional=False, tooltip: str=None):
-        super().__init__(id, display_name, optional, tooltip)
+
+class ImageOutput(OutputV3, io_type=IO.IMAGE):
+    '''Image output.'''
+    Type = torch.Tensor
 
 class MaskInput(InputV3, io_type=IO.MASK):
-    '''
-    Mask input.
-    '''
+    '''Mask input.'''
     Type = torch.Tensor
-    def __init__(self, id: str, display_name: str=None, optional=False, tooltip: str=None):
-        super().__init__(id, display_name, optional, tooltip)
+
+class MaskOutput(OutputV3, io_type=IO.MASK):
+    '''Mask output.'''
+    Type = torch.Tensor
 
 class LatentInput(InputV3, io_type=IO.LATENT):
-    '''
-    Latent input.
-    '''
-    def __init__(self, id: str, display_name: str=None, optional=False, tooltip: str=None):
-        super().__init__(id, display_name, optional, tooltip)
+    '''Latent input.'''
+    # TODO: make Type a TypedDict
+    ...
+
+class LatentOutput(OutputV3, io_type=IO.LATENT):
+    '''Latent output.'''
+    # TODO: make Type a TypedDict
+    ...
+
+class ConditioningInput(InputV3, io_type=IO.CONDITIONING):
+    '''Conditioning input.'''
+    # TODO: make Type a TypedDict
+    ...
+
+class ConditioningOutput(OutputV3, io_type=IO.CONDITIONING):
+    '''Conditioning output.'''
+    # TODO: make Type a TypedDict
+    ...
+
+class SamplerInput(InputV3, io_type=IO.SAMPLER):
+    '''Sampler input.'''
+    ...
+
+class SamplerOutput(OutputV3, io_type=IO.SAMPLER):
+    '''Sampler output.'''
+    ...
+
+class SigmasInput(InputV3, io_type=IO.SIGMAS):
+    '''Sigmas input.'''
+    ...
+
+class SigmasOutput(OutputV3, io_type=IO.SIGMAS):
+    '''Sigmas output.'''
+    ...
+
+class GuiderInput(InputV3, io_type=IO.GUIDER):
+    '''Guider input.'''
+    ...
+
+class GuiderOutput(OutputV3, io_type=IO.GUIDER):
+    '''Guider output.'''
+    ...
+
+class NoiseInput(InputV3, io_type=IO.NOISE):
+    '''Noise input.'''
+    ...
+
+class NoiseOutput(OutputV3, io_type=IO.NOISE):
+    '''Noise output.'''
+    ...
+
+class ClipInput(InputV3, io_type=IO.CLIP):
+    '''Clip input.'''
+    ...
+
+class ClipOutput(OutputV3, io_type=IO.CLIP):
+    '''Clip output.'''
+    ...
+
+class ControlNetInput(InputV3, io_type=IO.CONTROL_NET):
+    '''ControlNet input.'''
+    ...
+
+class ControlNetOutput(OutputV3, io_type=IO.CONTROL_NET):
+    '''ControlNet output.'''
+    ...
+
+class VaeInput(InputV3, io_type=IO.VAE):
+    '''Vae input.'''
+    ...
+
+class VaeOutput(OutputV3, io_type=IO.VAE):
+    '''Vae output.'''
+    ...
+
+class ModelInput(InputV3, io_type=IO.MODEL):
+    '''Model input.'''
+    ...
+
+class ModelOutput(OutputV3, io_type=IO.MODEL):
+    '''Model output.'''
+    ...
+
+class ClipVisionInput(InputV3, io_type=IO.CLIP_VISION):
+    '''ClipVision input.'''
+    ...
+
+class ClipVisionOutput(OutputV3, io_type=IO.CLIP_VISION):
+    '''ClipVision output.'''
+    ...
+
+class ClipVisionOutputInput(InputV3, io_type=IO.CLIP_VISION_OUTPUT):
+    '''CLipVisionOutput input.'''
+    ...
+
+class ClipVisionOutputOutput(OutputV3, io_type=IO.CLIP_VISION_OUTPUT):
+    '''CLipVisionOutput output.'''
+    ...
+
+class StyleModelInput(InputV3, io_type=IO.STYLE_MODEL):
+    '''StyleModel input.'''
+    ...
+
+class StyleModelOutput(OutputV3, io_type=IO.STYLE_MODEL):
+    '''StyleModel output.'''
+    ...
+
+class GligenInput(InputV3, io_type=IO.GLIGEN):
+    '''Gligen input.'''
+    ...
+
+class GligenOutput(OutputV3, io_type=IO.GLIGEN):
+    '''Gligen output.'''
+    ...
+
+class UpscaleModelInput(InputV3, io_type=IO.UPSCALE_MODEL):
+    '''UpscaleModel input.'''
+    ...
+
+class UpscaleModelOutput(OutputV3, io_type=IO.UPSCALE_MODEL):
+    '''UpscaleModel output.'''
+    ...
+
+class AudioInput(InputV3, io_type=IO.AUDIO):
+    '''Audio input.'''
+    ...
+
+class AudioOutput(OutputV3, io_type=IO.AUDIO):
+    '''Audio output.'''
+    ...
+
+class PointInput(InputV3, io_type=IO.POINT):
+    '''Point input.'''
+    ...
+
+class PointOutput(OutputV3, io_type=IO.POINT):
+    '''Point output.'''
+    ...
+
+class FaceAnalysisInput(InputV3, io_type=IO.FACE_ANALYSIS):
+    '''FaceAnalysis input.'''
+    ...
+
+class FaceAnalysisOutput(OutputV3, io_type=IO.FACE_ANALYSIS):
+    '''FaceAnalysis output.'''
+    ...
+
+class BBOXInput(InputV3, io_type=IO.BBOX):
+    '''Bbox input.'''
+    ...
+
+class BBOXOutput(OutputV3, io_type=IO.BBOX):
+    '''Bbox output.'''
+    ...
+
+class SEGSInput(InputV3, io_type=IO.SEGS):
+    '''SEGS input.'''
+    ...
+
+class SEGSOutput(OutputV3, io_type=IO.SEGS):
+    '''SEGS output.'''
+    ...
+
+class VideoInput(InputV3, io_type=IO.VIDEO):
+    '''Video input.'''
+    ...
+
+class VideoOutput(OutputV3, io_type=IO.VIDEO):
+    '''Video output.'''
+    ...
+
 
 class MultitypedInput(InputV3, io_type="COMFY_MULTITYPED_V3"):
     '''
@@ -324,39 +510,6 @@ class MultitypedInput(InputV3, io_type="COMFY_MULTITYPED_V3"):
     
     def get_io_type_V1(self):
         return ",".join(x.io_type for x in self.io_types)
-
-
-class OutputV3:
-    def __init__(self, id: str, display_name: str=None, tooltip: str=None,
-                 is_output_list=False):
-        self.id = id
-        self.display_name = display_name
-        self.tooltip = tooltip
-        self.is_output_list = is_output_list
-    
-    def __init_subclass__(cls, io_type, **kwargs):
-        cls.io_type = io_type
-        super().__init_subclass__(**kwargs)
-
-class IntegerOutput(OutputV3, io_type=IO.INT):
-    pass
-
-class FloatOutput(OutputV3, io_type=IO.FLOAT):
-    pass
-
-class StringOutput(OutputV3, io_type=IO.STRING):
-    pass
-    # def __init__(self, id: str, display_name: str=None, tooltip: str=None):
-    #     super().__init__(id, display_name, tooltip)
-
-class ImageOutput(OutputV3, io_type=IO.IMAGE):
-    pass
-
-class MaskOutput(OutputV3, io_type=IO.MASK):
-    pass
-
-class LatentOutput(OutputV3, io_type=IO.LATENT):
-    pass
 
 
 class DynamicInput(InputV3, io_type=None):
@@ -566,7 +719,7 @@ def prepare_class_clone(c: ComfyNodeV3 | type[ComfyNodeV3]) -> type[ComfyNodeV3]
     type_clone: type[ComfyNodeV3] = type(f"CLEAN_{c_type.__name__}", c_type.__bases__, {})
     # TODO: what parameters should be carried over?
     type_clone.SCHEMA = c_type.SCHEMA
-    # TODO: add anything we would want to expose inside node's EXECUTE function
+    # TODO: add anything we would want to expose inside node's execute function
     return type_clone
 
 
@@ -698,7 +851,7 @@ class ComfyNodeV3(ABC):
             cls.GET_SCHEMA()
         return cls._OUTPUT_TOOLTIPS
 
-    FUNCTION = "EXECUTE"
+    FUNCTION = "execute"
 
     @classmethod
     def INPUT_TYPES(cls) -> dict[str, dict]:
@@ -763,7 +916,7 @@ class ComfyNodeV3(ABC):
         # create separate lists from output fields
         output = []
         output_is_list = []
-        output_name = [] 
+        output_name = []
         output_tooltips = []
         if schema.outputs:
             for o in schema.outputs:
